@@ -35,6 +35,7 @@ struct Player
     string occupation;
     int health = 100;
     int pace = 2;
+    int rations = 2;
 
     vector<PartyMember> party;
     Inventory inventory;
