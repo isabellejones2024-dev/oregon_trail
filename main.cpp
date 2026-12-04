@@ -12,16 +12,24 @@
 
 using namespace std;
 
-void travelingTrail(Player&, World&) {
-	/*
-	while(iterateTrailDay(player, world)){
-	rollForEvent(player, world);
+void travelingTrail(Player& player, World& world) {
+	vector<string> events = { "River", "River", "Bandits", "Shop" };
+	vector<string> milestones = { "Fort", "Mountain", "Lake" };
+
+	while(world.total_distance > 0 && player.health > 0){
+		if(world.trail_movement(player)){
+			//rollForMilestone(player, world);
+		}
+		else {
+			//rollForEvent(player, world);
+		}
 	}
-	if (world.distanceLeft < 1) {
-		cout << "You successfully completed the trail!"
+	if (player.health < 1) {
+		cout << "You died!";
 	}
-	cout << "You failed!"
-	*/
+	else {
+		cout << "You win!";
+	}
 }
 
 
