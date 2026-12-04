@@ -1,5 +1,9 @@
 #include <iostream>
 #include <string>
+#include <vector>
+
+#include "player.h"
+#include "startTown.h"
 
 using namespace std;
 
@@ -11,7 +15,7 @@ int main()
 
     while (running)
     {
-        string choice;
+        string choice; // main menu 
         cout << "You may:" << endl;
         cout << "1. Travel the trail" << endl;
         cout << "2. Learn about the trail" << endl;
@@ -25,10 +29,10 @@ int main()
             string occupation;
             bool choosingOccupation = true;
 
-            while (choosingOccupation)
+            while (choosingOccupation) // occupation choosing 
             {
-                system("cls");
-          
+                system("cls"); // clears the screen 
+
                 cout << "Many kinds of people made the trip to Oregon." << endl;
                 cout << "You may:" << endl;
                 cout << "1. Be a banker from Boston" << endl;
@@ -38,7 +42,7 @@ int main()
                 cout << "What is your choice?";
                 string occupationchoice;
                 cin >> occupationchoice;
-                 
+
 
                 if (occupationchoice == "1")
                 {
@@ -58,7 +62,7 @@ int main()
                 else if (occupationchoice == "4")
                 {
                     system("cls");
-
+                    // explains difference between choices
                     cout << "Traveling to Oregon isn't easy!\n"
                         << "But if you're a banker, you'll\n"
                         << "have more money for supplies\n"
@@ -75,10 +79,10 @@ int main()
                     cin.ignore();
                     cin.get();
                 }
-                
+
             }
-            system("cls");
-            
+            system("cls"); 
+
             cout << "You are a " << occupation << "." << endl;
             cout << endl;
 
@@ -88,31 +92,40 @@ int main()
 
             system("cls");
 
+            // Create player object first
+            Player player;
+
             string leaderName;
-            string member1;
-            string member2;
-            string member3;
-            string member4;
 
             cout << "What is the first name of the wagon leader? ";
             cin >> leaderName;
 
-            cout << endl;
+            // Store basic player info
+            player.occupation = occupation;
+            player.name = leaderName;
 
-            cout << "What is the first name of the second person? ";
-            cin >> member1;
+            vector<string> memberNames(4);
 
-            cout << "What is the first name of the third person? ";
-            cin >> member2;
+            for (int i = 0; i < 4; i++)
+            {
+                cout << "What is the first name of wagon member "
+                    << i + 2 << "? ";
 
-            cout << "What is the first name of the fourth person? ";
-            cin >> member3;
+                cin >> memberNames[i];
+            }
 
-            cout << "What is the first name of the fifth person? ";
-            cin >> member4;
+            // Add leader to party
+            player.party.push_back({ leaderName, 0, 0 });
+
+            // Add the other party members
+            for (string name : memberNames)
+            {
+                player.party.push_back({ name, 0, 0 });
+            }
 
             system("cls");
 
+            // printing out stats for the player
             cout << "YOUR WAGON PARTY" << endl;
             cout << endl;
 
@@ -121,28 +134,28 @@ int main()
             cout << endl;
 
             cout << "Party Members:" << endl;
-            cout << member1 << endl;
-            cout << member2 << endl;
-            cout << member3 << endl;
-            cout << member4 << endl;
 
-            cout << endl;
-
-            if (occupation == "Banker")
+            for (const PartyMember& member : player.party)
             {
-                cout << "Starting Money: $1600" << endl;
-            }
-            else if (occupation == "Carpenter")
-            {
-                cout << "Starting Money: $800" << endl;
-            }
-            else if (occupation == "Farmer")
-            {
-                cout << "Starting Money: $400" << endl;
+                cout << member.name << endl;
             }
 
             cout << endl;
+
+            player.inventory.money = getStartingMoney(occupation);
+
+            cout << "Starting Money: $" << player.inventory.money << endl;
+            cout << endl;
+            cout << "Press Enter to continue...";
+            cin.ignore();
+            cin.get();
+
+            
+            int departureMonth = 0;
+            startTown(player,departureMonth);
+
             cout << "Your party is ready to begin the journey." << endl;
+            cout << "Good luck on the trail!" << endl;
             cout << endl;
             cout << "Press Enter to continue...";
             cin.ignore();
@@ -254,3 +267,90 @@ int main()
     system("cls");
     cout << "Thanks for traveling the trail!!" << endl;
 }
+/*
+#include <ctime>
+#include "river.h"
+#include "user_input.h"
+
+using namespace std;
+
+class Party {
+public:
+	string main_character_name = "";
+	bool able_to_die = false;
+
+
+	//Maybe in party, maybe not?
+	int yoke = 0;
+	int clothing = 0;
+	int ammo = 0;
+	int amt_of_food = 0;
+	int party_condition = 4;
+	int balance = 0;
+	int speed; //how far can the party progress
+	int game_seed;
+
+
+
+	//vector<Characters> party_members = {};
+
+
+private:
+	/*
+	void decideIfNewIllness() {
+		ran_num = randomInteger(1,3);
+		party_members[ran_num].rollNewIllness(condition);
+		
+	}
+	*/
+	
+	void progressTurn() {
+
+		int food_loss = rand() % 100;
+		
+	}
+
+
+	
+
+
+};
+
+
+void tmp() {
+	std::cout << "Hello World!";
+	std::cout << "\n" << rand() % 500;
+	std::cout << "\n" << rand() % 500;
+	std::cout << "\n" << rand() % 500 << endl;
+}
+
+void tmp2() {
+	Player abc;
+	abc.inventory = { {"food", 500},{"oxen", 10},
+					{"clothing", 500},{"bullets", 500},
+					{"wheels", 50},{"axels", 1000},{"tongues", 3} };
+	RiverEvent riv;
+
+	riv.crossRiver(abc);
+
+	cout << abc;
+}
+
+
+
+int main() {
+	//tmp();
+	srand(time(0));
+	//tmp2();
+
+	int usr_in;
+
+	do {
+		usr_in = safeUserInputInt();
+		cout << usr_in << endl;
+	} while (usr_in != -1);
+	
+
+	return 0;
+}
+*/
