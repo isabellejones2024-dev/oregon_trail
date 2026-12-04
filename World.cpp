@@ -26,7 +26,7 @@ void World::day_passed() {
 bool World::trail_movement(Player& player) {
 	// miles able to be traveled
 	int distance_traveled = (100 * player.pace) - (100 - player.health) + (10 * (player.supplies["oxen"] - 6));
-	health_status = playerhealth - 1 * player.pace;
+	health_status = player.health - 1 * player.pace;
 	if (distance_traveled > next_milestone) {
 		total_distance -= next_milestone;
 		next_milestone = 1000;
