@@ -135,6 +135,7 @@ void startTravel(Player& player, World& world) {
 
     int departureMonth = 0;
     startTown(player, departureMonth);
+    world.month = departureMonth;
 
     cout << "Your party is ready to begin the journey." << endl;
     cout << "Good luck on the trail!" << endl;
