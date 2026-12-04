@@ -21,35 +21,53 @@ void rollForEvent(Player& player, World& world) {
 
 	switch (events_map[random_event]) {
 	case 0:
-		//riverEvent();
+		//riverEvent(player, world);
 		break;
 	case 1:
-		//banditEvent();
+		//banditEvent(player, world);
 		break;
 	case 2:
-		//injuryEvent();
+		//injuryEvent(player, world);
 		break;
 	}
 }
 
-void travelingTrail(Player& player, World& world) {
+void rollForMilestone(Player& player, World& world) {
+	vector<string> milestones = { "Lake", "Lake", "Mountain", "Mountain", "Mountain", "Shop", "Gravesite"};
+	unordered_map<string, int> milestones_map = { {"Lake",0}, {"Mountain",1}, {"Shop", 2} };
+
+	int random_milestone_index = rand() % milestones.size();
+	string random_milestone = milestones[random_milestone_index];
+
+	switch (milestones_map[random_milestone]) {
+	case 0:
+		//lakeMilestone(player, world);
+		break;
+	case 1:
+		//mountainMilestone(player, world);
+		break;
+	case 2:
+		//shopMilestoen(player, world);
+		break;
+	}
+}
+
+bool travelingTrail(Player& player, World& world) {
 	vector<string> milestones = { "Fort", "Mountain", "Lake" };
 
 	while(world.total_distance > 0 && player.health > 0){
 		//If statement for tracking reaching a milestone.
 		if(world.trail_movement(player)){
-			//rollForMilestone(player, world);
+			rollForMilestone(player, world);
 		}
 		else {
-			//rollForEvent(player, world);
+			rollForEvent(player, world);
 		}
 	}
-	if (player.health < 1) {
-		cout << "You died!";
+	if (player.health > 0 && world.total_distance < 1) {
+		return true;
 	}
-	else {
-		cout << "You win!";
-	}
+	return false;
 }
 
 
