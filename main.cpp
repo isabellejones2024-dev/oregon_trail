@@ -52,8 +52,8 @@ void tmp2() {
 
 
 int main() {
-	Player plr;
-	World wrld;
+	Player player;
+	World world;
 
 	//tmp();
 	srand(time(0));

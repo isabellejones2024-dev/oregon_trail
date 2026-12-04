@@ -1,15 +1,13 @@
-#include <iostream>
-#include <string>
-#include <vector>
-#include <ctime>
-
+#include "trail_start.h"
 #include "player.h"
+#include "world.h"
 #include "startTown.h"
 #include "user_input.h"
 
+
 using namespace std;
 
-void startTravel() {
+void startTravel(Player& player, World& world) {
     
     string occupation;
     bool choosingOccupation = true;
@@ -78,7 +76,6 @@ void startTravel() {
     system("cls");
 
     // Create player object first
-    Player player;
 
     string leaderName;
 
@@ -240,7 +237,7 @@ void seeTop() {
     system("cls");
 }
 
-bool introduction()
+bool introduction(Player& player, World& world)
 {
     cout << "WELCOME TO THE OREGON TRAIL!" << endl;
     cout << endl;
@@ -260,7 +257,7 @@ bool introduction()
         
         if (choice == "1")
         {
-            startTravel();
+            startTravel(player, world);
         }
         else if (choice == "2")
         {

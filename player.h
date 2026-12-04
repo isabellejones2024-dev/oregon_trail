@@ -5,6 +5,8 @@
 #include <vector>
 #include <unordered_map>
 
+#include "party.h"
+
 using namespace std;
 
 struct Inventory
@@ -20,13 +22,6 @@ struct Inventory
     };
 
     double money = 0.0;
-};
-
-struct PartyMember
-{
-    string name;
-    int injurySeverity = 0;
-    int injuryTime = 0;
 };
 
 struct Player

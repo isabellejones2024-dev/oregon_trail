@@ -151,9 +151,11 @@
     <ClCompile Include="World.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="party.h" />
     <ClInclude Include="player.h" />
     <ClInclude Include="river.h" />
     <ClInclude Include="startTown.h" />
+    <ClInclude Include="trail_start.h" />
     <ClInclude Include="user_input.h" />
     <ClInclude Include="world.h" />
   </ItemGroup>
