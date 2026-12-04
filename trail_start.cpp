@@ -144,9 +144,6 @@ void startTravel(Player& player, World& world) {
     cin.get();
 
     system("cls");
-
-    // Future handoff to Trail.cpp
-    // startTrail();
 }
 
 void learnTrail() {
@@ -237,45 +234,46 @@ void seeTop() {
     system("cls");
 }
 
+bool initialOptions(Player& player, World& world) {
+    string choice; // main menu 
+    cout << "You may:" << endl;
+    cout << "1. Travel the trail" << endl;
+    cout << "2. Learn about the trail" << endl;
+    cout << "3. See the Oregon Top Ten" << endl;
+    cout << "4. End" << endl;
+    cout << "What is your choice?";
+    cin >> choice;
+
+    if (choice == "1")
+    {
+        startTravel(player, world);
+        return true;
+    }
+    else if (choice == "2")
+    {
+        learnTrail();
+        initialOptions(player, world);
+    }
+    else if (choice == "3")
+    {
+        seeTop();
+        initialOptions(player, world);
+    }
+    else if (choice == "4")
+    {
+        return false;
+    }
+    else
+    {
+        cout << "Invalid choice." << endl;
+        initialOptions(player, world);
+    }
+}
+
 bool introduction(Player& player, World& world)
 {
     cout << "WELCOME TO THE OREGON TRAIL!" << endl;
     cout << endl;
 
-    bool running = true;
-
-    while (running)
-    {
-        string choice; // main menu 
-        cout << "You may:" << endl;
-        cout << "1. Travel the trail" << endl;
-        cout << "2. Learn about the trail" << endl;
-        cout << "3. See the Oregon Top Ten" << endl;
-        cout << "4. End" << endl;
-        cout << "What is your choice?";
-        cin >> choice;
-        
-        if (choice == "1")
-        {
-            startTravel(player, world);
-        }
-        else if (choice == "2")
-        {
-            learnTrail();
-        }
-        else if (choice == "3")
-        {
-            seeTop();
-        }
-        else if (choice == "4")
-        {
-            return false;
-        }
-        else
-        {
-            cout << "Invalid choice." << endl;
-        }
-    }
-    system("cls");
-    return true;
+    return initialOptions(player, world);
 }

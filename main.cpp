@@ -8,12 +8,9 @@
 #include "startTown.h"
 #include "river.h"
 #include "user_input.h"
+#include "trail_start.h"
 
 using namespace std;
-
-
-
-
 
 void printSupplies(Player& plr) {
     cout << "\nYOUR SUPPLIES\n";
@@ -47,25 +44,18 @@ void tmp2() {
 }
 
 
-
-
-
-
 int main() {
 	Player player;
 	World world;
 
 	//tmp();
 	srand(time(0));
-	tmp2();
+	//tmp2();
 
-	int usr_in;
-
-	do {
-		usr_in = safeUserInputInt();
-		cout << usr_in << endl;
-	} while (usr_in != -1);
-	
+	if (introduction(player, world)) {
+		//CONTINUE TRAIL
+	};
+	//EXIT TRAIL	
 
 	return 0;
 }
