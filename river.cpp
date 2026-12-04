@@ -1,6 +1,3 @@
-#include <string>
-#include <unordered_map>
-#include <iostream>
 #include "river.h"
 #include "user_input.h"
 
@@ -27,7 +24,7 @@ void RiverEvent::howToCross(Player& plr) {
 }
 
 
-void RiverEvent::crossRiver(Player& plr) {
+void RiverEvent::crossRiver(Player& plr, World& wrld) {
 	vector<vector<float>> amount_lost_tiers = { {-1,1.5,3,4}, {0,20,20,25} };
 	vector<vector<float>> chance_lost_tiers = { {-1,2,5,8,10}, {0,5,15,25,25} };
 
@@ -55,4 +52,10 @@ void RiverEvent::crossRiver(Player& plr) {
 			plr.inventory.supplies[i->first] = (int)new_val;
 		}
 	}
+}
+
+
+
+void RiverEvent::runEvent(Player& plr, World& wrld) {
+	
 }

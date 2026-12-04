@@ -13,7 +13,7 @@
 using namespace std;
 
 void rollForEvent(Player& player, World& world) {
-	vector<string> events = { "River", "River", "Bandits", "Shop", "Injury" };
+	vector<string> events = { "River", "River", "Bandits", "Shop", "Injury", "Nothing", "Nothing", "Nothing"};
 	unordered_map<string, int> events_map = { {"River",0}, {"Bandits",1}, {"Injury", 2} };
 	
 	int random_event_index = rand() % events.size();
@@ -28,6 +28,8 @@ void rollForEvent(Player& player, World& world) {
 		break;
 	case 2:
 		//injuryEvent(player, world);
+		break;
+	default:
 		break;
 	}
 }
@@ -49,11 +51,12 @@ void rollForMilestone(Player& player, World& world) {
 	case 2:
 		//shopMilestoen(player, world);
 		break;
+	default:
+		break;
 	}
 }
 
 bool travelingTrail(Player& player, World& world) {
-	vector<string> milestones = { "Fort", "Mountain", "Lake" };
 
 	while(world.total_distance > 0 && player.health > 0){
 		//If statement for tracking reaching a milestone.
@@ -63,6 +66,7 @@ bool travelingTrail(Player& player, World& world) {
 		else {
 			rollForEvent(player, world);
 		}
+		//askContinueTravel(); (???)
 	}
 	if (player.health > 0 && world.total_distance < 1) {
 		return true;
@@ -76,7 +80,7 @@ int main() {
 	World world;
 
 	if (introduction(player, world)) {
-		//CONTINUE TRAIL
+		//travelingTrail(player, world);
 	};
 	//EXIT TRAIL	
 

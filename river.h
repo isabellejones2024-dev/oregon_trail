@@ -6,6 +6,7 @@
 #include <unordered_map>
 
 #include "player.h"
+#include "world.h"
 
 using namespace std;
 
@@ -23,7 +24,9 @@ public:
 
 	void howToCross(Player&);
 
-	void crossRiver(Player&);
+	void crossRiver(Player&, World&);
+
+	void runEvent(Player&, World&);
 
 	
 };
