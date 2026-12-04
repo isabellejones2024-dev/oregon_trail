@@ -115,6 +115,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
+      <ShowProgress>NotSet</ShowProgress>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
@@ -140,13 +141,25 @@
   </ItemDefinitionGroup>
   <ItemGroup>
     <ClCompile Include="main.cpp" />
+    <ClCompile Include="Party.cpp" />
+    <ClCompile Include="player.cpp" />
     <ClCompile Include="river.cpp" />
     <ClCompile Include="shop_inventory.cpp" />
+    <ClCompile Include="startTown.cpp" />
+    <ClCompile Include="trail_start.cpp" />
     <ClCompile Include="user_input.cpp" />
+    <ClCompile Include="World.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="player.h" />
     <ClInclude Include="river.h" />
+    <ClInclude Include="startTown.h" />
     <ClInclude Include="user_input.h" />
+    <ClInclude Include="world.h" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="oregon_trail.slnx" />
+    <None Include="readme.md" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

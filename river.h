@@ -5,13 +5,9 @@
 #include <iostream>
 #include <unordered_map>
 
-using namespace std;
+#include "player.h"
 
-class Player {
-public:
-	unordered_map<string, int> inventory;
-	friend ostream& operator<<(ostream&, Player&);
-};
+using namespace std;
 
 class RiverEvent {
 public:

@@ -47,25 +47,12 @@ void RiverEvent::crossRiver(Player& plr) {
 
 	int d_roll = rand() % 100;
 	float new_val;
-	cout << "Chance:" << 100-chance_of_loss << " Amount:" << amt_of_loss << " Roll:" << d_roll << endl;
+	cout << "DC:" << chance_of_loss << " Amount:" << amt_of_loss << " Roll:" << d_roll << endl;
 
 	if (d_roll > (100 - chance_of_loss)) {
-		for (auto i = plr.inventory.begin(); i != plr.inventory.end(); i++) {
-			new_val = i->second * (amt_of_loss / 100);
-			plr.inventory[i->first] = (int)new_val;
+		for (auto i = plr.inventory.supplies.begin(); i != plr.inventory.supplies.end(); i++) {
+			new_val = i->second * (1 - (amt_of_loss / 100));
+			plr.inventory.supplies[i->first] = (int)new_val;
 		}
 	}
-}
-
-
-
-
-
-
-
-ostream& operator<<(ostream& os, Player& plr) {
-	for (auto i = plr.inventory.begin(); i != plr.inventory.end(); i++) {
-		os << i->first << ": " << i->second << endl;
-	}
-	return os;
 }
