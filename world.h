@@ -3,6 +3,7 @@
 #include <iostream>
 #include <cstdlib>
 #include <vector>
+#include "player.h"
 
 using namespace std;
 
@@ -22,7 +23,7 @@ public:
 	// funciton that handles a day passing, also sets month as appropiate
 	void day_passed();
 
-	bool trail_movement(int& health_status, int pace, int oxen);
+	bool trail_movement(Player& player);
 
 };
 
