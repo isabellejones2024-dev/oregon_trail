@@ -1,9 +1,31 @@
 //This file handles the party class, contains party members and their accumulation of injuries, based on overall player health
 
 #include "party.h";
-
 using namespace std;
 
+//function that runs all functions related to injuries, to be called in main
+void PartyMember::injury_event(Player& player, World& world) {
+	// selecting a random party member and determining if they have gained an injury
+	int rand_member = rand() % player.party.size();
+	player.party[rand_member].health_event_change(player.health);
+	bool death = 0;
+	// running through all party members, and advancing their injuries (checking for death)
+	for (int i = 0; identity <= player.party.size(); i++) {
+		death = player.party[i].death_event();
+		//removing party members if they die
+		if (death) {
+			cout << player.party[i].name << " has died!" << endl;
+			player.party.erase(i);
+			i = i - 1;
+			// if all party members have died, set health to 0
+			if (player.party.size() == 0) {
+				player.health = 0;
+			}
+		}
+	}
+}
+
+//determines if a party member has gained an injury, and adds it to their health fields (injury time and injury severity
 void PartyMember::health_event_change(int health_status) {
 	int event = rand() % health_status;
 	switch (event) {
@@ -41,6 +63,7 @@ void PartyMember::health_event_change(int health_status) {
 
 }
 
+//determines if a party member has died from injury, returns true on death, false on survival
 bool PartyMember::death_event() {
 	int death_chance = 0;
 	if (injury_severity > 1) {
@@ -57,8 +80,9 @@ bool PartyMember::death_event() {
 	}
 	else {
 		injury_time = injury_time - 1;
-		if (injury_time == 0) {
+		if (injury_time <= 0) {
 			injury_severity = 0;
+			injury_time = 0;
 		}
 		else if (injury_time < (injury_severity * 3) - 1) {
 			if (injury_severity > 1) {
