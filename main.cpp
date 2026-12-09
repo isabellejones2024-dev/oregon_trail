@@ -80,7 +80,6 @@ int main() {
 	Player player;
 	World world;
 
-	testing();
 
 	if (introduction(player, world)) {
 		travelingTrail(player, world);
