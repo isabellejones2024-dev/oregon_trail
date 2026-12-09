@@ -76,24 +76,16 @@ bool travelingTrail(Player& player, World& world) {
 	return false;
 }
 
-void testing() {
-	RiverEvent re;
-	Player p;
-	World w;
-	re.runEvent(p,w);
-}
-
 int main() {
 	Player player;
 	World world;
 
 	testing();
 
-	/*
 	if (introduction(player, world)) {
 		travelingTrail(player, world);
 	};
-	*/
+
 	//EXIT TRAIL	
 
 	return 0;
