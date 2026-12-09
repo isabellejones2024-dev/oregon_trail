@@ -4,6 +4,7 @@
 
 #include "player.h"
 #include "world.h"
+#include "travelmenu.h
 
 void changePace(int& pace)
 {
