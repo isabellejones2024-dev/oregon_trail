@@ -147,6 +147,7 @@
     <ClCompile Include="shop_inventory.cpp" />
     <ClCompile Include="startTown.cpp" />
     <ClCompile Include="trail_start.cpp" />
+    <ClCompile Include="travelmenu.cpp" />
     <ClCompile Include="user_input.cpp" />
     <ClCompile Include="World.cpp" />
   </ItemGroup>
