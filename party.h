@@ -4,7 +4,6 @@
 #include <cstdlib>
 #include <vector>
 
-
 using namespace std;
 
 struct PartyMember {
@@ -15,8 +14,9 @@ struct PartyMember {
 	// injury_severity is an int representing how likly a aprty members injuries are to kill them
 	int injury_severity;
 
+	
 	// health_status is an int from the player class, assumed that a smaller int equates to a lower represetned heatlh
-	void health_event_change(int health_status);
+	void health_event_change(int);
 
 	bool death_event();
 };

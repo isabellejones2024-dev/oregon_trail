@@ -1,9 +1,11 @@
 //This file handles the party class, contains party members and their accumulation of injuries, based on overall player health
 
 #include "party.h";
-
+#include "player.h"
+#include "world.h"
 using namespace std;
 
+//determines if a party member has gained an injury, and adds it to their health fields (injury time and injury severity
 void PartyMember::health_event_change(int health_status) {
 	int event = rand() % health_status;
 	switch (event) {
@@ -41,6 +43,7 @@ void PartyMember::health_event_change(int health_status) {
 
 }
 
+//determines if a party member has died from injury, returns true on death, false on survival
 bool PartyMember::death_event() {
 	int death_chance = 0;
 	if (injury_severity > 1) {
@@ -57,8 +60,9 @@ bool PartyMember::death_event() {
 	}
 	else {
 		injury_time = injury_time - 1;
-		if (injury_time == 0) {
+		if (injury_time <= 0) {
 			injury_severity = 0;
+			injury_time = 0;
 		}
 		else if (injury_time < (injury_severity * 3) - 1) {
 			if (injury_severity > 1) {

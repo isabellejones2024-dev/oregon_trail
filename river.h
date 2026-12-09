@@ -25,7 +25,7 @@ public:
 
 	void introRiver();
 
-	void howToCross(Player& plr);
+	void howToCross(Player&);
 
 	void crossRiver(Player&, World&);
 

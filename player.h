@@ -34,8 +34,13 @@ struct Player
 
     vector<PartyMember> party;
     Inventory inventory;
+
+    //runs both health_event_change and death event, for use in main
+    void injury_event();
 };
 
 double getStartingMoney(const string& occupation);
+
+
 
 #endif

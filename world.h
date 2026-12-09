@@ -20,10 +20,10 @@ public:
 	//creates a random seed on world creation. Must still use srand(world.seed) in main to set the actual seed
 	int seed = time(0);
 
-	// funciton that handles a day passing, also sets month as appropiate
+	// funciton that handles a day passing, also sets month as appropiate=
 	void day_passed();
 
-	bool trail_movement(Player& player);
+	bool trail_movement(Player&);
 
 };
 
