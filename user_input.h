@@ -13,4 +13,5 @@ int safeUserInput(vector<int>);
 
 string safefUserInput(vector<string>);
 
+void enterContinue(bool);
 #endif
