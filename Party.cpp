@@ -1,6 +1,8 @@
 //This file handles the party class, contains party members and their accumulation of injuries, based on overall player health
 
 #include "party.h";
+#include "player.h"
+#include "world.h"
 using namespace std;
 
 //function that runs all functions related to injuries, to be called in main
