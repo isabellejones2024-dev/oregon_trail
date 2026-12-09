@@ -10,7 +10,7 @@ void PartyMember::injury_event(Player& player, World& world) {
 	player.party[rand_member].health_event_change(player.health);
 	bool death = 0;
 	// running through all party members, and advancing their injuries (checking for death)
-	for (int i = 0; identity <= player.party.size(); i++) {
+	for (int i = 0; i <= player.party.size(); i++) {
 		death = player.party[i].death_event();
 		//removing party members if they die
 		if (death) {
