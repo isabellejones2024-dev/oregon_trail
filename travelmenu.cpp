@@ -56,7 +56,8 @@ bool showTravelMenu(Player& player, World& world)
 {
     while (true)
     {
-        std::cout << "\nYou may:\n"
+        world.printHeader();
+        std::cout << "You may:\n"
             << "1. Continue on trail\n"
             << "2. Check supplies\n"
             << "3. Change pace\n"

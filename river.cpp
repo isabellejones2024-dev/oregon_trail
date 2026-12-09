@@ -15,7 +15,6 @@ RiverEvent::RiverEvent() {
 }
 
 void RiverEvent::introRiver() {
-	system("cls");
 	cout << "You come across the " + name + " river.\n";
 	enterContinue(false);
 }
@@ -24,8 +23,6 @@ void RiverEvent::howToCross(Player& plr) {
 	int ferry_cost = 5;
 	bool bridge = false;
 	int usr_in;
-
-	system("cls");
 
 	cout << "How would you like to cross the river?" << endl;
 	cout << "\t1: Ford the river." << endl;
@@ -109,8 +106,14 @@ void RiverEvent::crossRiver(Player& plr, World& wrld) {
 
 
 void RiverEvent::runEvent(Player& plr, World& wrld) {
+	wrld.printHeader();
 	introRiver();
+	enterContinue();
+
+	wrld.printHeader();
 	howToCross(plr);
+	enterContinue();
+
 	crossRiver(plr, wrld);
 
 

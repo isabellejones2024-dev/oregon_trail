@@ -11,8 +11,13 @@
 #include "river.h"
 #include "user_input.h"
 #include "trail_start.h"
+#include "travelmenu.h"
 
 using namespace std;
+
+void wait5() {
+	this_thread::sleep_for(std::chrono::seconds(3s));
+}
 
 void rollForEvent(Player& player, World& world) {
 	vector<string> events = { "Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing", "Bandits", "Shop", "Injury", "Nothing", "Nothing", "River"};
@@ -28,11 +33,13 @@ void rollForEvent(Player& player, World& world) {
 		rivEvent.runEvent(player, world);
 		break;
 	case 1:
-		cout << "Bandit event!";
+		cout << "Bandit event!\n";
+		wait5();
 		//banditEvent(player, world);
 		break;
 	case 2:
-		cout << "Injury event!";
+		cout << "Injury event!\n";
+		wait5();
 		//injuryEvent(player, world);
 		break;
 	default:
@@ -68,8 +75,8 @@ bool travelingTrail(Player& player, World& world) {
 		//If statement for tracking reaching a milestone.
 		system("cls");
 
-		cout << "Month: " << world.month << "\tDay: " << world.day << "\tDistance Left: " << world.total_distance << endl;
-		this_thread::sleep_for(std::chrono::seconds(5s));
+		world.printHeader();
+		this_thread::sleep_for(std::chrono::seconds(3s));
 
 		if(world.trail_movement(player)){
 			rollForMilestone(player, world);
@@ -77,7 +84,7 @@ bool travelingTrail(Player& player, World& world) {
 		else {
 			rollForEvent(player, world);
 		}
-		//showTravelMenu();
+		showTravelMenu(player, world);
 		world.day_passed();
 	}
 	if (player.health > 0 && world.total_distance < 1) {
