@@ -17,12 +17,15 @@ public:
 	float width;
 	float chance_of_loss;
 	float amt_of_loss;
+	int time_to_cross;
+	bool unharmed;
+	bool bridge;
 
 	RiverEvent();
 
-	string introRiver();
+	void introRiver();
 
-	void howToCross(Player&);
+	void howToCross(Player& plr);
 
 	void crossRiver(Player&, World&);
 
