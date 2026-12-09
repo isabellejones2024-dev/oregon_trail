@@ -1,4 +1,3 @@
-//File for World class, defines the current state of the world
 #include "world.h"
 
 using namespace std;

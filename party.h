@@ -3,8 +3,6 @@
 #include <iostream>
 #include <cstdlib>
 #include <vector>
-#include "player.h"
-#include "world.h"
 
 using namespace std;
 
@@ -16,10 +14,9 @@ struct PartyMember {
 	// injury_severity is an int representing how likly a aprty members injuries are to kill them
 	int injury_severity;
 
-	//runs both health_event_change and death event, for use in main
-	void injury_event(Player& player, World& world);
+	
 	// health_status is an int from the player class, assumed that a smaller int equates to a lower represetned heatlh
-	void health_event_change(int health_status);
+	void health_event_change(int);
 
 	bool death_event();
 };

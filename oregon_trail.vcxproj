@@ -115,7 +115,7 @@
     <Link>
       <SubSystem>Console</SubSystem>
       <GenerateDebugInformation>true</GenerateDebugInformation>
-      <ShowProgress>NotSet</ShowProgress>
+      <ShowProgress>LinkVerbose</ShowProgress>
     </Link>
     <Manifest>
       <EnableSegmentHeap>true</EnableSegmentHeap>
@@ -147,6 +147,7 @@
     <ClCompile Include="shop_inventory.cpp" />
     <ClCompile Include="startTown.cpp" />
     <ClCompile Include="trail_start.cpp" />
+    <ClCompile Include="travelmenu.cpp" />
     <ClCompile Include="user_input.cpp" />
     <ClCompile Include="World.cpp" />
   </ItemGroup>
@@ -156,6 +157,7 @@
     <ClInclude Include="river.h" />
     <ClInclude Include="startTown.h" />
     <ClInclude Include="trail_start.h" />
+    <ClInclude Include="travelmenu.h" />
     <ClInclude Include="user_input.h" />
     <ClInclude Include="world.h" />
   </ItemGroup>
