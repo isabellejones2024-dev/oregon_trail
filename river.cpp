@@ -4,26 +4,26 @@
 using namespace std;
 
 RiverEvent::RiverEvent() {
-	name = "bob";
+	name = "Mississippi";
 	depth = (rand() % 5) + (rand() % 100) / 100;
 	width = (rand() % 12) + (rand() % 100) / 100;
 	amt_of_loss = 15;
 	chance_of_loss = 5;
 	time_to_cross = 1;
+	unharmed = true;
+	bridge = rand() % 100 > 95;
 }
 
 void RiverEvent::introRiver() {
+	system("cls");
 	cout << "You come across the " + name + " river.\n";
+	enterContinue(false);
 }
 
 void RiverEvent::howToCross(Player& plr) {
 	int ferry_cost = 5;
 	bool bridge = false;
 	int usr_in;
-
-	if (rand() % 100 > 95) {
-		bridge = true;
-	}
 
 	system("cls");
 
@@ -44,27 +44,30 @@ void RiverEvent::howToCross(Player& plr) {
 	case 1:
 		amt_of_loss += 15;
 		chance_of_loss += 10;
+		time_to_cross += 1;
 		break;
 
 	case 2:
 		amt_of_loss += 5;
+		time_to_cross += 2;
 		break;
 	
 	case 3:
 		if (ferry_cost > plr.inventory.money) {
 			system("cls");
 			cout << "Not enough money to cross using a ferry." << endl;
-			cout << "Press enter to .";
-			safeUserInputStr();
+			enterContinue(true);
 			howToCross(plr);
 		}
 		amt_of_loss -= 15;
 		chance_of_loss -= 25;
+		time_to_cross += 2 + (rand() % 3);
 		break;
 	
 	case 4:
 		chance_of_loss -= 100;
-	
+		time_to_cross += 8;
+		break;
 	default:
 		howToCross(plr);
 		break;
@@ -95,6 +98,7 @@ void RiverEvent::crossRiver(Player& plr, World& wrld) {
 	cout << "DC:" << chance_of_loss << " Amount:" << amt_of_loss << " Roll:" << d_roll << endl;
 
 	if (d_roll > (100 - chance_of_loss)) {
+		unharmed = false;
 		for (auto i = plr.inventory.supplies.begin(); i != plr.inventory.supplies.end(); i++) {
 			new_val = i->second * (1 - (amt_of_loss / 100));
 			plr.inventory.supplies[i->first] = (int)new_val;
@@ -109,6 +113,13 @@ void RiverEvent::runEvent(Player& plr, World& wrld) {
 	howToCross(plr);
 	crossRiver(plr, wrld);
 
+
 	system("cls");
-	cout << "You crossed the river in " << time_to_cross << " days.";
+	for (int i = 0; i < time_to_cross; i++) {
+		wrld.day_passed();
+	}
+	cout << "You crossed the river in " << time_to_cross << " days.\n";
+	if (!unharmed) {
+		cout << "In your haste, you lost " << amt_of_loss << "% of your items.\n"; 
+	}
 }

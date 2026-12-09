@@ -19,9 +19,11 @@ void rollForEvent(Player& player, World& world) {
 	int random_event_index = rand() % events.size();
 	string random_event = events[random_event_index];
 
+	RiverEvent rivEvent;
+
 	switch (events_map[random_event]) {
 	case 0:
-		//riverEvent(player, world);
+		rivEvent.runEvent(player, world);
 		break;
 	case 1:
 		//banditEvent(player, world);
@@ -74,14 +76,24 @@ bool travelingTrail(Player& player, World& world) {
 	return false;
 }
 
+void testing() {
+	RiverEvent re;
+	Player p;
+	World w;
+	re.runEvent(p,w);
+}
 
 int main() {
 	Player player;
 	World world;
 
+	testing();
+
+	/*
 	if (introduction(player, world)) {
-		//travelingTrail(player, world);
+		travelingTrail(player, world);
 	};
+	*/
 	//EXIT TRAIL	
 
 	return 0;
