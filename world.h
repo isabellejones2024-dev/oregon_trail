@@ -25,6 +25,8 @@ public:
 
 	bool trail_movement(Player&);
 
+	void printHeader();
+
 };
 
 #endif

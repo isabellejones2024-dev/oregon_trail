@@ -2,6 +2,8 @@
 #include <string>
 #include <vector>
 #include <ctime>
+#include <chrono>
+#include <thread>
 
 #include "player.h"
 #include "world.h"
@@ -9,13 +11,18 @@
 #include "river.h"
 #include "user_input.h"
 #include "trail_start.h"
+#include "travelmenu.h"
 
 using namespace std;
 
+void wait5() {
+	this_thread::sleep_for(std::chrono::seconds(3s));
+}
+
 void rollForEvent(Player& player, World& world) {
-	vector<string> events = { "River", "River", "Bandits", "Shop", "Injury", "Nothing", "Nothing", "Nothing"};
-	unordered_map<string, int> events_map = { {"River",0}, {"Bandits",1}, {"Injury", 2} };
-	
+	vector<string> events = { "Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing", "Bandits", "Shop", "Injury", "Nothing", "Nothing", "River"};
+	unordered_map<string, int> events_map = { {"River",0}, {"Bandits",1}, {"Injury", 2}, {"Nothing",500} };
+
 	int random_event_index = rand() % events.size();
 	string random_event = events[random_event_index];
 
@@ -26,9 +33,13 @@ void rollForEvent(Player& player, World& world) {
 		rivEvent.runEvent(player, world);
 		break;
 	case 1:
+		cout << "Bandit event!\n";
+		wait5();
 		//banditEvent(player, world);
 		break;
 	case 2:
+		cout << "Injury event!\n";
+		wait5();
 		//injuryEvent(player, world);
 		break;
 	default:
@@ -59,16 +70,22 @@ void rollForMilestone(Player& player, World& world) {
 }
 
 bool travelingTrail(Player& player, World& world) {
-
+	srand(world.seed);
 	while(world.total_distance > 0 && player.health > 0){
 		//If statement for tracking reaching a milestone.
+		system("cls");
+
+		world.printHeader();
+		this_thread::sleep_for(std::chrono::seconds(3s));
+
 		if(world.trail_movement(player)){
 			rollForMilestone(player, world);
 		}
 		else {
 			rollForEvent(player, world);
 		}
-		//askContinueTravel(); (???)
+		showTravelMenu(player, world);
+		world.day_passed();
 	}
 	if (player.health > 0 && world.total_distance < 1) {
 		return true;

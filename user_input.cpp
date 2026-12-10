@@ -56,7 +56,12 @@ string safeUserInput(vector<string> acceptable_strings) {
 	return usr_in;
 }
 
-void enterContinue(bool msg = true) {
+void enterContinue() {
+	cout << "Please press enter to continue.";
+	cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+}
+
+void enterContinue(bool msg) {
 	if (msg) {
 		cout << "Please press enter to continue.";
 	}

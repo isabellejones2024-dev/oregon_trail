@@ -39,3 +39,9 @@ bool World::trail_movement(Player& player) {
 		return 0;
 	}
 }
+
+void World::printHeader() {
+	system("cls");
+	cout << "Month: " << month << "\t\tDay: " << day << "\t\tDistance Left: " << total_distance << endl;
+	cout << "===================================================================\n\n";
+}
