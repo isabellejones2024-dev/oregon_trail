@@ -20,7 +20,7 @@ void wait5() {
 }
 
 void rollForEvent(Player& player, World& world) {
-	vector<string> events = { "Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing", "Bandits", "Shop", "Injury", "Nothing", "Nothing", "River"};
+	vector<string> events = { "Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing","Nothing", "Bandits", "Shop", "Injury", "River"};
 	unordered_map<string, int> events_map = { {"River",0}, {"Bandits",1}, {"Injury", 2}, {"Nothing",500} };
 
 	int random_event_index = rand() % events.size();
