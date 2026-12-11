@@ -16,7 +16,6 @@ RiverEvent::RiverEvent() {
 
 void RiverEvent::introRiver() {
 	cout << "You come across the " + name + " river.\n";
-	enterContinue(false);
 }
 
 void RiverEvent::howToCross(Player& plr) {
@@ -125,4 +124,5 @@ void RiverEvent::runEvent(Player& plr, World& wrld) {
 	if (!unharmed) {
 		cout << "In your haste, you lost " << amt_of_loss << "% of your items.\n"; 
 	}
+	enterContinue();
 }

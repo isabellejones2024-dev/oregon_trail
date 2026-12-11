@@ -32,9 +32,9 @@ void changePace(int& pace)
 void changeFoodRations(int& rations)
 {
     std::cout << "\nChange Food Rations\n"
-        << "1. Filling - meals are large and generous\n"
+        << "1. Bare Bones - meals are very small; everyone stays hungry\n"
         << "2. Meager - meals are small, but adequate\n"
-        << "3. Bare Bones - meals are very small; everyone stays hungry\n"
+        << "3. Filling - meals are large and generous\n"
         << "What is your choice? ";
 
     std::string choice;
