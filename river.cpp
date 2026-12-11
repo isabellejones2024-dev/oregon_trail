@@ -16,7 +16,6 @@ RiverEvent::RiverEvent() {
 
 void RiverEvent::introRiver() {
 	cout << "You come across the " + name + " river.\n";
-	enterContinue(false);
 }
 
 void RiverEvent::howToCross(Player& plr) {
