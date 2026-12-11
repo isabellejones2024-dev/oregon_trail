@@ -38,7 +38,8 @@ void rollForEvent(Player& player, World& world) {
 		//banditEvent(player, world);
 		break;
 	case 2:
-		cout << "Injury event!\n";
+		cout << "Injury event!";
+		player.injury_event();
 		wait5();
 		//injuryEvent(player, world);
 		break;
