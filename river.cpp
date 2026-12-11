@@ -125,4 +125,5 @@ void RiverEvent::runEvent(Player& plr, World& wrld) {
 	if (!unharmed) {
 		cout << "In your haste, you lost " << amt_of_loss << "% of your items.\n"; 
 	}
+	enterContinue();
 }
