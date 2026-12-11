@@ -26,6 +26,14 @@ bool World::trail_movement(Player& player) {
 	// miles able to be traveled
 	int distance_traveled = (100 * player.pace) - (100 - player.health) + (10 * (player.inventory.supplies["oxen"] - 6));
 	player.health = player.health - 1 * player.pace;
+	if (player.inventory.supplies["food"] <= 0) {
+		player.health = player.health - 5;
+		player.inventory.supplies["food"] = 0;
+	}
+	else {
+		player.inventory.supplies["food"] -= player.rations * (3 * player.party.size());
+		player.health = player.health + (player.rations - 2);
+	}
 	if (distance_traveled > next_milestone) {
 		total_distance -= next_milestone;
 		next_milestone = 1000;
