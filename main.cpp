@@ -88,9 +88,12 @@ bool travelingTrail(Player& player, World& world) {
 		showTravelMenu(player, world);
 		world.day_passed();
 	}
+	system("cls");
 	if (player.health > 0 && world.total_distance < 1) {
+		cout << "You successfully traveled the trail.";
 		return true;
 	}
+	cout << "You died.";
 	return false;
 }
 
